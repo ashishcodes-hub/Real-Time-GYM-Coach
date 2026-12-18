@@ -70,7 +70,7 @@ class VideoProcessorClass(VideoProcessorBase):
                     (int(p1.x * w), int(p1.y * h)),
                     (int(p2.x * w), int(p2.y * h)),
                     (0, 255, 0),
-                    5
+                    6
                 )
         for lm in landmarks:
             if lm.visibility > 0.7:
