@@ -128,8 +128,8 @@ def main():
     st.title("AI Real-time GYM Coach")
     st.markdown("### Real-timre Pose dectation with prodective voice coaching")
 
-    turn_username = os.getenv("5dd6f44b09d0bfec9c3de710")
-    turn_credential = os.getenv("D4pIgiP/sr+HPCrj")
+    turn_username = os.getenv("TURN_USERNAME")
+    turn_credential = os.getenv("TURN_CREDENTIAL")
     
     ice_servers = [
                 {
