@@ -127,6 +127,40 @@ def main():
 
     st.title("AI Real-time GYM Coach")
     st.markdown("### Real-timre Pose dectation with prodective voice coaching")
+
+    turn_username = os.getenv("5dd6f44b09d0bfec9c3de710")
+    turn_credential = os.getenv("D4pIgiP/sr+HPCrj")
+    
+    ice_servers = [
+                {
+                    "urls": "stun:stun.relay.metered.ca:80"
+                }
+            ]
+    
+    if turn_username and turn_credential:
+                ice_servers.extend([
+            {
+                "urls": "turn:global.relay.metered.ca:80",
+                "username": turn_username,
+                "credential": turn_credential
+            },
+            {
+                "urls": "turn:global.relay.metered.ca:80?transport=tcp",
+                "username": turn_username,
+                "credential": turn_credential
+            },
+            {
+                "urls": "turn:global.relay.metered.ca:443",
+                "username": turn_username,
+                "credential": turn_credential
+            },
+            {
+                "urls": "turns:global.relay.metered.ca:443?transport=tcp",
+                "username": turn_username,
+                "credential": turn_credential
+            }
+        ])
+    
     if not workout_started:
         st.markdown("""
             <div style = "
@@ -145,39 +179,7 @@ def main():
                 </div>
         """, unsafe_allow_html=True
         )
-        turn_username = os.getenv("5dd6f44b09d0bfec9c3de710")
-        turn_credential = os.getenv("D4pIgiP/sr+HPCrj")
-
-        ice_servers = [
-            {
-                "urls": "stun:stun.relay.metered.ca:80"
-            }
-        ]
-
-        if turn_username and turn_credential:
-            ice_servers.extend([
-        {
-            "urls": "turn:global.relay.metered.ca:80",
-            "username": turn_username,
-            "credential": turn_credential
-        },
-        {
-            "urls": "turn:global.relay.metered.ca:80?transport=tcp",
-            "username": turn_username,
-            "credential": turn_credential
-        },
-        {
-            "urls": "turn:global.relay.metered.ca:443",
-            "username": turn_username,
-            "credential": turn_credential
-        },
-        {
-            "urls": "turns:global.relay.metered.ca:443?transport=tcp",
-            "username": turn_username,
-            "credential": turn_credential
-        }
-    ])
-
+        
     else:
         context = webrtc_streamer(
             key="exercise-analysis", 
