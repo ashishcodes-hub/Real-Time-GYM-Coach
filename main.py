@@ -194,10 +194,6 @@ def main():
         )
         sync_metrics_update(context)
 
-        if context.state.playing:
-            time.sleep(0.25)
-            st.rerun()
-
     st.markdown("#### Workout History")
 
     user_id = st.session_state.get("user_id", 0)
